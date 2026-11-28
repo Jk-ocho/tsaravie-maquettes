@@ -1924,5 +1924,19 @@ window.TSV_GUIDES={
    o5.querySelector('.bx-ok').addEventListener('click',function(){var n=(o5.querySelector('#bx-cn').value||'').replace(/\D/g,'');var l4=n.length>=4?n.slice(-4):'1881';o5.remove();var list=document.querySelector('#profil-paiement .btn-ghost');var r=document.createElement('div');r.className='rdv';r.innerHTML='<span class="pp" style="background:var(--noir);color:#fff;">CB</span><span class="what"><b>Carte •••• '+l4+'</b><span>Ajoutée à l\'instant</span></span><button class="re">Par défaut</button><button class="re">Retirer</button>';if(list)list.parentNode.insertBefore(r,list);toast('Carte •••• '+l4+' enregistrée');});return;}
   if(b.classList.contains('lbp-share')){stop();toast('Aperçu : sur votre page, ce bouton permet aux visiteurs de partager votre lien');return;}
  },true);
+})();</script><style id="tsv-studio-css">
+#tsv-studio{position:fixed;inset:0;z-index:2147483000;background:rgba(12,10,11,.6);display:flex;align-items:stretch;justify-content:center}
+#tsv-studio iframe{border:0;width:100%;height:100%;background:#121012}
+@media (min-width:1100px){#tsv-studio{padding:24px}#tsv-studio iframe{max-width:1240px;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.35)}}
+#tsv-studio-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1A1416;color:#fff;border-radius:14px;padding:13px 18px;font:500 13.5px Inter,Arial,sans-serif;z-index:2147483001;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+</style><script id="tsv-studio-js">(function(){
+var RULES=[['.js-share-routine','espace=client&k=routine'],['.js-open-pubinspi','espace=client'],['[data-cc-go]','espace=client']];
+function close(){var o=document.getElementById('tsv-studio');if(o)o.remove();document.documentElement.style.overflow='';}
+function open(q){close();var u=window.TSV_STUDIO_URL||'tsaravie_Studio_publication.html';var o=document.createElement('div');o.id='tsv-studio';o.innerHTML='<iframe title="Publier une inspiration" src="'+u+(u.indexOf('blob:')===0?'#':'?')+'embed=1&'+q+'"></iframe>';o.addEventListener('click',function(e){if(e.target===o)close();});document.body.appendChild(o);document.documentElement.style.overflow='hidden';}
+function toast(m){var t=document.createElement('div');t.id='tsv-studio-toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove();},3200);}
+window.TSV_studio=open;
+window.addEventListener('message',function(e){var d=e.data||{};if(d.tsvStudio==='close')close();if(d.tsvStudio==='pub'){close();toast('Publié sur Inspirations ✦');}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+document.addEventListener('click',function(e){for(var i=0;i<RULES.length;i++){var b=e.target.closest&&e.target.closest(RULES[i][0]);if(b){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open(RULES[i][1]);return;}}},true);
 })();</script></body>
 </html>

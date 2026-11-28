@@ -4031,5 +4031,19 @@ window.TSV_GUIDES={
 })();
 
 </script>
-<script>document.addEventListener("click",function(e){var ok=e.target.closest(".avp-ok"),no=e.target.closest(".avp-no");if(!ok&&!no)return;var box=e.target.closest(".av-photo");if(!box._h)box._h=box.querySelector(".avp-q").innerHTML;var p=box.querySelector(".pill"),q=box.querySelector(".avp-q"),pr=box.querySelector(".avp-sel").value;if(ok){p.className="pill ok";p.textContent="Photo publiée";q.innerHTML="<b>Photo publiée</b> avec l’avis, rattachée à <b>"+pr+"</b>, sur votre page et dans les inspirations (les vôtres et celles de Sarah L.). <button class='avp-undo'>Retirer</button>";}else{p.className="pill";p.textContent="Photo privée";q.innerHTML="<b>Photo gardée privée</b> : seul l’avis texte est publié. <button class='avp-undo'>Changer d’avis</button>";}},true);document.addEventListener("click",function(e){var u=e.target.closest(".avp-undo");if(!u)return;var box=u.closest(".av-photo");box.querySelector(".avp-q").innerHTML=box._h;var p=box.querySelector(".pill");p.className="pill wait";p.textContent="Photo à valider";},true);</script></body>
+<script>document.addEventListener("click",function(e){var ok=e.target.closest(".avp-ok"),no=e.target.closest(".avp-no");if(!ok&&!no)return;var box=e.target.closest(".av-photo");if(!box._h)box._h=box.querySelector(".avp-q").innerHTML;var p=box.querySelector(".pill"),q=box.querySelector(".avp-q"),pr=box.querySelector(".avp-sel").value;if(ok){p.className="pill ok";p.textContent="Photo publiée";q.innerHTML="<b>Photo publiée</b> avec l’avis, rattachée à <b>"+pr+"</b>, sur votre page et dans les inspirations (les vôtres et celles de Sarah L.). <button class='avp-undo'>Retirer</button>";}else{p.className="pill";p.textContent="Photo privée";q.innerHTML="<b>Photo gardée privée</b> : seul l’avis texte est publié. <button class='avp-undo'>Changer d’avis</button>";}},true);document.addEventListener("click",function(e){var u=e.target.closest(".avp-undo");if(!u)return;var box=u.closest(".av-photo");box.querySelector(".avp-q").innerHTML=box._h;var p=box.querySelector(".pill");p.className="pill wait";p.textContent="Photo à valider";},true);</script><style id="tsv-studio-css">
+#tsv-studio{position:fixed;inset:0;z-index:2147483000;background:rgba(12,10,11,.6);display:flex;align-items:stretch;justify-content:center}
+#tsv-studio iframe{border:0;width:100%;height:100%;background:#121012}
+@media (min-width:1100px){#tsv-studio{padding:24px}#tsv-studio iframe{max-width:1240px;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.35)}}
+#tsv-studio-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1A1416;color:#fff;border-radius:14px;padding:13px 18px;font:500 13.5px Inter,Arial,sans-serif;z-index:2147483001;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+</style><script id="tsv-studio-js">(function(){
+var RULES=[['.js-open-addinspi','espace=pro']];
+function close(){var o=document.getElementById('tsv-studio');if(o)o.remove();document.documentElement.style.overflow='';}
+function open(q){close();var u=window.TSV_STUDIO_URL||'tsaravie_Studio_publication.html';var o=document.createElement('div');o.id='tsv-studio';o.innerHTML='<iframe title="Publier une inspiration" src="'+u+(u.indexOf('blob:')===0?'#':'?')+'embed=1&'+q+'"></iframe>';o.addEventListener('click',function(e){if(e.target===o)close();});document.body.appendChild(o);document.documentElement.style.overflow='hidden';}
+function toast(m){var t=document.createElement('div');t.id='tsv-studio-toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove();},3200);}
+window.TSV_studio=open;
+window.addEventListener('message',function(e){var d=e.data||{};if(d.tsvStudio==='close')close();if(d.tsvStudio==='pub'){close();toast('Publié sur Inspirations ✦');}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+document.addEventListener('click',function(e){for(var i=0;i<RULES.length;i++){var b=e.target.closest&&e.target.closest(RULES[i][0]);if(b){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open(RULES[i][1]);return;}}},true);
+})();</script></body>
 </html>

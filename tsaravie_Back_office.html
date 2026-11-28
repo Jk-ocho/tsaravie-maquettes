@@ -601,4 +601,19 @@ function tabbar(){const all=[...document.querySelectorAll('.side a[data-v]')];co
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tv]');if(t){document.body.classList.remove('more-open');show(t.dataset.tv);return;}if(e.target.closest('[data-more]')){document.body.classList.add('more-open');return;}if(e.target.closest('#moreVeil')){document.body.classList.remove('more-open');return;}if(e.target.closest('#srchBtn')){document.body.classList.toggle('srch-open');const i=$('.top input');if(document.body.classList.contains('srch-open'))setTimeout(()=>i.focus(),50);return;}});
 const h=location.hash.slice(1);show(V[h]?h:'dash');
 })();
-</script></body></html>
+</script><style id="tsv-studio-css">
+#tsv-studio{position:fixed;inset:0;z-index:2147483000;background:rgba(12,10,11,.6);display:flex;align-items:stretch;justify-content:center}
+#tsv-studio iframe{border:0;width:100%;height:100%;background:#121012}
+@media (min-width:1100px){#tsv-studio{padding:24px}#tsv-studio iframe{max-width:1240px;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.35)}}
+#tsv-studio-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1A1416;color:#fff;border-radius:14px;padding:13px 18px;font:500 13.5px Inter,Arial,sans-serif;z-index:2147483001;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+</style><script id="tsv-studio-js">(function(){
+var RULES=[['.tsv-open-studio','espace=tsv']];
+function close(){var o=document.getElementById('tsv-studio');if(o)o.remove();document.documentElement.style.overflow='';}
+function open(q){close();var u=window.TSV_STUDIO_URL||'tsaravie_Studio_publication.html';var o=document.createElement('div');o.id='tsv-studio';o.innerHTML='<iframe title="Publier une inspiration" src="'+u+(u.indexOf('blob:')===0?'#':'?')+'embed=1&'+q+'"></iframe>';o.addEventListener('click',function(e){if(e.target===o)close();});document.body.appendChild(o);document.documentElement.style.overflow='hidden';}
+function toast(m){var t=document.createElement('div');t.id='tsv-studio-toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove();},3200);}
+window.TSV_studio=open;
+window.addEventListener('message',function(e){var d=e.data||{};if(d.tsvStudio==='close')close();if(d.tsvStudio==='pub'){close();toast('Publié sur Inspirations ✦');}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+document.addEventListener('click',function(e){for(var i=0;i<RULES.length;i++){var b=e.target.closest&&e.target.closest(RULES[i][0]);if(b){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open(RULES[i][1]);return;}}},true);
+})();</script><script>(function(){function fix(){document.querySelectorAll('.card').forEach(function(c){var h=c.querySelector('h2');if(!h||!/Nouvelle publication/.test(h.textContent)||c.dataset.studio)return;c.dataset.studio=1;var fm=c.querySelector('.fm');if(!fm)return;fm.innerHTML='<p style="margin:0 0 12px;font-size:13.5px;line-height:1.5;color:#555">Tendance, conseil, routine ou look de la rédaction, avant / après, collection, nos reels synchronisés : choisissez un modèle, l\'aperçu s\'affiche comme sur la page Inspirations.</p><button class="btn p tsv-open-studio" type="button">Ouvrir le studio de publication</button>';});}
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix();})();</script></body></html>
